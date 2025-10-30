@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rede - Chat Global</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+    <style>
+        /* [ ... estilos específicos para chat ... ] */
+        .chat-container {
+            display: flex;
+            max-width: 900px;
+            margin: 20px auto;
+            height: calc(100vh - 100px); 
+        }
+        
+        .chat-box {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            display: flex;
+        }
+
+        .message.mine {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .message-content strong {
+            display: block;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+        }
+
+        .message-content.other {
+            background-color: var(--hover-bg);
+            border-bottom-left-radius: 2px;
+        }
+
+        .message-content.mine {
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-input {
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .chat-input button {
+            width: 100px;
+        }
+
+        @media (max-width: 768px) {
+            .chat-container {
+                height: calc(100vh - 80px); 
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <h1 class="logo">Minha Rede</h1>
+        <nav>
+            <a href="index.html">Feed</a>
+            <a href="profile.html">Perfil</a>
+            <a href="chat.html" class="active">Chat Global</a>
+        </nav>
+        <button id="menu-toggle" class="menu-button">☰</button>
+    </header>
+
+    <main class="chat-container">
+        <div class="chat-box">
+            <div class="chat-header">Chat Global (Simulado)</div>
+            
+            <div class="messages" id="chat-messages">
+                <div class="message">
+                    <div class="message-content other">
+                        <strong>UsuárioA</strong>
+                        Olá! Bem-vindo ao chat global! Este é um protótipo visual.
+                    </div>
+                </div>
+                <div class="message mine">
+                    <div class="message-content mine">
+                        <strong>Eu (@SeuNome)</strong>
+                        Que legal! O design está bem moderno.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="message-input" placeholder="Digite sua mensagem...">
+                <button class="btn primary" id="send-button">Enviar</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Lógica de Frontend para simular envio de mensagem
+        document.getElementById('send-button').addEventListener('click', () => {
+            const input = document.getElementById('message-input');
+            const text = input.value.trim();
+            
+            if (text) {
+                const messagesDiv = document.getElementById('chat-messages');
+                
+                const newMessage = document.createElement('div');
+                newMessage.classList.add('message', 'mine');
+                newMessage.innerHTML = `
+                    <div class="message-content mine">
+                        <strong>Eu (@SeuNome)</strong>
+                        ${text}
+                    </div>
+                `;
+                
+                messagesDiv.appendChild(newMessage);
+                
+                input.value = '';
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        });
+        
+        document.getElementById('message-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('send-button').click();
+            }
+        });
+    </script>
+</body>
+</html>

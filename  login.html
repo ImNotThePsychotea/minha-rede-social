@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rede - Acesso</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+    <style>
+        /* [ ... estilos específicos para login ... ] */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+        }
+
+        .auth-box {
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .auth-box h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .auth-box button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        
+        .switch-form {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card auth-box">
+            <h1 class="logo">Minha Rede</h1>
+            <h2 id="form-title">Entrar</h2>
+
+            <form id="login-form">
+                <input type="text" placeholder="Nome de Usuário ou Email" required>
+                <input type="password" placeholder="Senha" required>
+                <button type="submit" class="btn primary">Acessar Conta</button>
+            </form>
+
+            <form id="register-form" style="display: none;">
+                <input type="text" placeholder="Nome Completo" required>
+                <input type="text" placeholder="Nome de Usuário" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Criar Senha" required>
+                <button type="submit" class="btn primary">Criar Conta</button>
+            </form>
+            
+            <div class="switch-form">
+                <p>
+                    <span id="switch-text">Não tem uma conta?</span>
+                    <a href="#" id="switch-link">Cadastre-se</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de Frontend para alternar entre Login e Cadastro
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const formTitle = document.getElementById('form-title');
+            const switchLink = document.getElementById('switch-link');
+            const switchText = document.getElementById('switch-text');
+            
+            switchLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                if (loginForm.style.display === 'none') {
+                    loginForm.style.display = 'block';
+                    registerForm.style.display = 'none';
+                    formTitle.textContent = 'Entrar';
+                    switchText.textContent = 'Não tem uma conta?';
+                    switchLink.textContent = 'Cadastre-se';
+                } else {
+                    loginForm.style.display = 'none';
+                    registerForm.style.display = 'block';
+                    formTitle.textContent = 'Criar Nova Conta';
+                    switchText.textContent = 'Já tem uma conta?';
+                    switchLink.textContent = 'Faça Login';
+                }
+            });
+
+            // Ação de formulário (Simulada)
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert("Login simulado. Redirecionando para o Feed.");
+                window.location.href = "index.html"; 
+            });
+
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert("Cadastro simulado. Voltando para a tela de Login.");
+                switchLink.click(); 
+            });
+        });
+    </script>
+</body>
+</html>

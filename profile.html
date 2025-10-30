@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rede - Perfil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>">
+</head>
+<body>
+    <header class="navbar">
+        <h1 class="logo">Minha Rede</h1>
+        <nav>
+            <a href="index.html">Feed</a>
+            <a href="profile.html" class="active">Perfil</a>
+            <a href="chat.html">Chat Global</a>
+        </nav>
+        <button id="menu-toggle" class="menu-button">☰</button>
+    </header>
+
+    <main class="container profile-page">
+        <section class="profile-header card">
+            <div class="cover-image" style="background-image: url('https://via.placeholder.com/1200x200/555/eee?text=Capa+Personalizada');"></div>
+            <div class="profile-info">
+                <img src="https://via.placeholder.com/120" alt="Foto do Perfil" class="profile-avatar">
+                <div class="profile-details">
+                    <h2>Seu Nome Completo</h2>
+                    <p class="username">@SeuNomeDeUsuario</p>
+                    <p class="bio">Criador, desenvolvedor e entusiasta de tecnologia. Foco em projetos de código aberto e design moderno.</p>
+                </div>
+                <div class="profile-stats">
+                    <div><strong>150</strong> Seguindo</div>
+                    <div><strong>320</strong> Seguidores</div>
+                    <div><strong>45</strong> Publicações</div>
+                </div>
+                <button class="btn primary edit-button">Editar Perfil</button>
+            </div>
+        </section>
+
+        <section class="profile-content">
+            <div class="tabs">
+                <button class="tab-btn active">Publicações</button>
+                <button class="tab-btn">Mídia</button>
+                <button class="tab-btn">Curtidas</button>
+            </div>
+
+            <div class="feed profile-feed">
+                <article class="card post">
+                    <header class="post-header">
+                        <img src="https://via.placeholder.com/40" alt="Avatar Autor" class="avatar">
+                        <div>
+                            <h4>@SeuNomeDeUsuario</h4>
+                            <span class="timestamp">30/Out/2025</span>
+                        </div>
+                    </header>
+                    <p class="post-content">
+                        Primeira postagem oficial no meu novo protótipo de rede social! Que comece a jornada de desenvolvimento.
+                    </p>
+                    <div class="post-footer">
+                        <button class="post-btn like">👍 28</button>
+                        <button class="post-btn comment">💬 6</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

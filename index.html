@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rede - Feed</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+</head>
+<body>
+    <header class="navbar">
+        <h1 class="logo">Minha Rede</h1>
+        <nav>
+            <a href="index.html" class="active">Feed</a>
+            <a href="profile.html">Perfil</a>
+            <a href="chat.html">Chat Global</a>
+        </nav>
+        <button id="menu-toggle" class="menu-button">☰</button>
+    </header>
+
+    <main class="container">
+        <aside class="sidebar">
+            <div class="card profile-summary">
+                <img src="https://via.placeholder.com/60" alt="Foto do Perfil" class="avatar">
+                <h3>@SeuNomeDeUsuario</h3>
+                <p>Veja o que está acontecendo no seu universo.</p>
+                <a href="profile.html" class="btn-profile">Ver Perfil</a>
+            </div>
+            <div class="card quick-links">
+                <h4>Atalhos Rápidos</h4>
+                <ul>
+                    <li><a href="chat.html">Chat Global</a></li>
+                    <li><a href="#">Rascunhos</a></li>
+                    <li><a href="#">Estatísticas</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="feed">
+            <div class="card new-post">
+                <textarea placeholder="O que você está pensando hoje?" rows="3"></textarea>
+                <div class="post-actions">
+                    <button class="btn primary">Publicar</button>
+                    <button class="btn secondary">Anexar Mídia</button>
+                </div>
+            </div>
+
+            <article class="card post">
+                <header class="post-header">
+                    <img src="https://via.placeholder.com/40" alt="Avatar Autor" class="avatar">
+                    <div>
+                        <h4>Nome de Alguém</h4>
+                        <span class="timestamp">há 5 minutos</span>
+                    </div>
+                </header>
+                <p class="post-content">
+                    Estou testando o novo layout moderno da minha rede social pessoal! Adorei o design clean e focado na leitura. #Frontend #Design
+                </p>
+                <div class="post-footer">
+                    <button class="post-btn like">👍 12</button>
+                    <button class="post-btn comment" onclick="document.getElementById('comments-post-1').classList.toggle('visible')">💬 4</button> 
+                </div>
+
+                <div class="comments-section" id="comments-post-1">
+                    <div class="comment-input">
+                        <input type="text" placeholder="Adicionar um comentário..." />
+                        <button class="btn primary small">Enviar</button>
+                    </div>
+
+                    <div class="comment-list">
+                        <div class="comment-item">
+                            <strong>UsuárioX:</strong> Ótimo trabalho no layout!
+                        </div>
+                        <div class="comment-item">
+                            <strong>UsuárioY:</strong> Parece o futuro das redes.
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card post">
+                <header class="post-header">
+                    <img src="https://via.placeholder.com/40" alt="Avatar Autor" class="avatar">
+                    <div>
+                        <h4>Outro Usuário</h4>
+                        <span class="timestamp">há 2 horas</span>
+                    </div>
+                </header>
+                <p class="post-content">
+                    Lembrando que este é um protótipo estático. Para ter uma rede funcional, você precisará de um backend e um banco de dados! 😉
+                </p>
+                <div class="post-footer">
+                    <button class="post-btn like">👍 5</button>
+                    <button class="post-btn comment" onclick="alert('Seção de comentários do post 2 (Simulada)')">💬 1</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
